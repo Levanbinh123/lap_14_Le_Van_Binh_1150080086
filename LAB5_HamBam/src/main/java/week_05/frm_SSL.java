@@ -1,0 +1,6 @@
+package week_05;
+import javax.swing.*; import java.nio.file.*; import java.security.cert.X509Certificate;
+public class frm_SSL extends LabForm { X509Certificate certificate;
+ public frm_SSL(){super("5.4 - X.509");var cn=field("CN","lab5.local");var o=field("O","Truong Dai hoc");var ou=field("OU","Khoa CNTT");var l=field("L","Ho Chi Minh");var st=field("ST","Ho Chi Minh");var c=field("C","VN");var info=area("Thông tin chứng chỉ",6,false);var pem=area("PEM",5,false);var s=new JLabel();button("Generate Certificate",()->{certificate=SSLUtil.generate(cn.getText(),o.getText(),ou.getText(),l.getText(),st.getText(),c.getText());info.setText(SSLUtil.describe(certificate));pem.setText(SSLUtil.toPem(certificate));s.setText(HistoryDao.tryInsertCertificate(certificate));});button("Save Certificate",()->{if(certificate==null)throw new IllegalStateException("Hãy tạo chứng chỉ trước");FileTextIO.saveString(this,pem.getText(),"lab5_certificate.pem.txt");});row("Trạng thái",s);
+finish();} 
+ public static void main(String[] args){SwingUtilities.invokeLater(()->new frm_SSL().setVisible(true));} }

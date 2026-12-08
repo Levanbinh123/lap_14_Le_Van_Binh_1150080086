@@ -1,0 +1,6 @@
+package week_05;
+import javax.swing.*; import java.nio.file.*; import java.security.cert.X509Certificate;
+public class frm_BCrypt extends LabForm { 
+ public frm_BCrypt(){super("5.5 - BCrypt");var u=field("Username","sinhvien01");var p=new JPasswordField(30);row("Password (ít nhất 8 ký tự)",p);var h=area("BCrypt hash",2,true);var s=new JLabel();button("Hash Password",()->{long start=System.currentTimeMillis();h.setText(BCryptUtil.hash(new String(p.getPassword())));s.setText("Băm mất "+(System.currentTimeMillis()-start)+" ms");});button("Verify Password",()->s.setText(BCryptUtil.verify(new String(p.getPassword()),h.getText().trim())?"ĐÚNG mật khẩu":"SAI mật khẩu"));button("Register SQL",()->{UserDao.register(u.getText(),new String(p.getPassword()));s.setText("Đăng ký thành công");});button("Login SQL",()->s.setText(UserDao.login(u.getText(),new String(p.getPassword()))?"ĐĂNG NHẬP THÀNH CÔNG":"SAI USERNAME/MẬT KHẨU"));row("Kết quả",s);
+finish();} 
+ public static void main(String[] args){SwingUtilities.invokeLater(()->new frm_BCrypt().setVisible(true));} }

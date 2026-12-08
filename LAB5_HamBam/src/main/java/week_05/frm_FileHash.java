@@ -1,0 +1,6 @@
+package week_05;
+import javax.swing.*; import java.nio.file.*; import java.security.cert.X509Certificate;
+public class frm_FileHash extends LabForm { 
+ public frm_FileHash(){super("5.3 - File Hash");var p=field("Tệp","");var h=area("SHA-256",2,false);var s=new JLabel();button("Choose File",()->{var c=new JFileChooser();if(c.showOpenDialog(this)==JFileChooser.APPROVE_OPTION){p.setText(c.getSelectedFile().getAbsolutePath());h.setText("");s.setText("");}});button("File Hash",()->{var f=Path.of(p.getText());h.setText(FileHashUtil.sha256(f));s.setText(HistoryDao.tryInsertDigest("SHA-256","FILE",f.getFileName().toString(),h.getText()));});button("Save Hash",()->{s.setText("Đã lưu: "+FileHashUtil.saveHash(Path.of(p.getText())));});button("Verify Hash",()->{var f=Path.of(p.getText());h.setText(FileHashUtil.sha256(f));s.setText(FileHashUtil.verify(f)?"MATCH":"MISMATCH");});row("Kết quả",s);
+finish();} 
+ public static void main(String[] args){SwingUtilities.invokeLater(()->new frm_FileHash().setVisible(true));} }
